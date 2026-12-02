@@ -10,8 +10,8 @@ from utils.colors import COLORS
 class ChoiceBar():
     # colorPicker: colorpicker.ColorPicker
     display: pygame.Surface
-    colors: tuple[str] = (COLORS["Rouge"], COLORS["Rouge"], COLORS["Rouge"], COLORS["Rouge"])
-    borders: tuple[int, int, int, int] = (50, 50, 100, 30)
+    colors: tuple[str] = (COLORS["Rouge"], COLORS["Vert"], COLORS["Bleu"], COLORS["Jaune"], COLORS["Magenta"], COLORS["Orange"])
+    borders: tuple[int, int, int, int] = (400, 600, 450, 100)
     
 
     def draw(self):
@@ -21,4 +21,6 @@ class ChoiceBar():
         pygame.draw.rect(self.display, "#ffffff", self.borders)
 
         for i, color in enumerate(self.colors):
-            pygame.draw.circle(self.display, color, (10 + self.borders[0] + i * 25, self.borders[1] + 15), 5)
+            xCenter = self.borders[0] + (i + 1) * self.borders[2] / (len(self.colors) + 1)
+            yCenter = self.borders[1] + self.borders[3] / 2
+            pygame.draw.circle(self.display, color, (xCenter, yCenter), 25)

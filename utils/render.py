@@ -16,6 +16,7 @@ class Render:
         '''
 
         pygame.init()
+        pygame.display.set_caption("Mastermind")
         display = self.display = pygame.display.set_mode((1280, 720))
         clock = pygame.time.Clock()
         cBar = ChoiceBar(display)
