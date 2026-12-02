@@ -3,7 +3,7 @@ from collections import Counter
 
 
 class SecretCode:
-    def __init__(self, nb_pions: int = 4, couleurs: dict[str, str]):
+    def __init__(self, couleurs: dict[str, str], nb_pions: int = 4, ):
         self.nb_pions = nb_pions
         self.couleurs = couleurs
         self.code : list[str] = []
