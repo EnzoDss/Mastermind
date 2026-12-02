@@ -24,12 +24,9 @@ class Render:
             self.running = not self.hasQuit()
             display.fill("#2b2b2b")
 
-            pygame.display.flip()
-
             # Main game
-            
             cBar.draw()
-
+            pygame.display.update()
             clock.tick(60)
 
 

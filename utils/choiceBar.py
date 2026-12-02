@@ -17,4 +17,4 @@ class ChoiceBar(pygame.sprite.Sprite):
         borders = {"origin":(50, 50), "size":(100, 30)}
         
 
-        pygame.draw.rect(self.display, "#ffffff", pygame.Rect(borders["origin"], borders["size"]))
+        pygame.draw.rect(self.display, "#ffffff", pygame.Rect(borders["origin"], borders["size"], width=2))
