@@ -1,0 +1,1 @@
+COLORS = {"Rouge": "#ff0000"}
