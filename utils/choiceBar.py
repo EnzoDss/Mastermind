@@ -40,8 +40,8 @@ class ChoiceBar():
 
         if not pygame.mouse.get_pressed()[0]:
             self._clicked = False
+
         
         
-        if self.color_picker.visible:
-            self.color_picker.draw()
+        self.color_picker.draw()
 
