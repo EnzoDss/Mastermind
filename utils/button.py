@@ -31,7 +31,7 @@ class Button:
         pressed = self.is_pressed()
         face = self.rect.move(0, self.DEPTH if pressed else 0)
         color = "#243819" if pressed else "#3e9e21"
-        pygame.draw.rect(self.display, "#3e9e21", self.rect.move(0, self.DEPTH), border_radius=8)
+        pygame.draw.rect(self.display, "#1f5210", self.rect.move(0, self.DEPTH), border_radius=8)
         pygame.draw.rect(self.display, color, face, border_radius=8)
         label = self.font.render(self.text, True, "#000000")
         self.display.blit(label, label.get_rect(center=self.rect.center))

@@ -25,7 +25,7 @@ class Render:
         button = Button(display, "Valider", (870,625,150,50))
 
         while self.running:
-            self.running = not self.hasQuit()
+            self.handle_events(cBar, button)
             display.fill("#2b2b2b")
 
 
@@ -39,15 +39,16 @@ class Render:
 
         pygame.quit()
 
-    def hasQuit(self) -> bool:
-        '''
-            Has the application been quitted either by the 'X' button or in another way
-        '''
-
+    def handle_events(self, cBar: ChoiceBar, button:Button) -> None:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                return True
-        return False
+                self.running = False
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if button.is_clicked(event.pos):
+                    button.press()
+                    cBar.color_picker.close()
+                    self.validate(list(cBar.colors[:4]))                
+            
 
     def validate(self, tentative: list[str]) -> None:
         bien, mal = self.secret.comparer(tentative)
