@@ -21,7 +21,7 @@ class SecretCode:
         if len(tentative) != len(self.code): 
             raise ValueError(f"La tentative doit avoir {self.nb_pions} couleurs")
         if self.est_trouve(tentative):
-            bien_places = 4
+            bien_places = self.nb_pions
             mal_places = 0
             return bien_places , mal_places
         else:
