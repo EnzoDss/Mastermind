@@ -9,8 +9,7 @@ from utils.colorpicker import ColorPicker
 @dataclass
 class ChoiceBar():
     display: pygame.Surface
-    color_picker: ColorPicker
-    colors: tuple[str] = (COLORS["Rouge"], COLORS["Vert"], COLORS["Bleu"], COLORS["Jaune"], COLORS["Magenta"], COLORS["Orange"])
+    colors: tuple[str, str, str, str, str, str] = (COLORS["Rouge"], COLORS["Vert"], COLORS["Bleu"], COLORS["Jaune"], COLORS["Magenta"], COLORS["Orange"])
     borders: tuple[int, int, int, int] = (400, 600, 450, 100)
     _clicked: bool = False
 

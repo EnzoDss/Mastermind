@@ -4,7 +4,6 @@ import pygame
 
 from utils.choiceBar import ChoiceBar
 
-
 @dataclass
 class Render:
     running: bool = True
@@ -35,7 +34,7 @@ class Render:
 
         pygame.quit()
 
-    def hasQuit(self) -> None:
+    def hasQuit(self) -> bool:
         '''
             Has the application been quitted either by the 'X' button or in another way
         '''
