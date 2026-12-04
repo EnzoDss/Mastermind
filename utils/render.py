@@ -18,7 +18,7 @@ class Render:
         pygame.display.set_caption("Mastermind")
         display = self.display = pygame.display.set_mode((1280, 720))
         clock = pygame.time.Clock()
-        cBar = ChoiceBar(display)
+        cBar = ChoiceBar()
 
         while self.running:
             self.running = not self.hasQuit()
@@ -26,7 +26,7 @@ class Render:
 
 
             # Main game
-            cBar.draw()
+            cBar.draw(self.display)
 
             pygame.display.flip()
             clock.tick(60)
