@@ -3,11 +3,14 @@ from dataclasses import dataclass
 import pygame
 
 from utils.choiceBar import ChoiceBar
+from utils.button import Button
+from utils.secretcode import SecretCode
 
 @dataclass
 class Render:
+    secret: SecretCode
     running: bool = True
-    
+    message: str = ""
 
     def main_loop(self) -> None:
         '''
@@ -19,6 +22,7 @@ class Render:
         display = self.display = pygame.display.set_mode((1280, 720))
         clock = pygame.time.Clock()
         cBar = ChoiceBar(display)
+        button = Button(display, "Valider", (870,625,150,50))
 
         while self.running:
             self.running = not self.hasQuit()
@@ -26,6 +30,7 @@ class Render:
 
 
             # Main game
+            button.draw()
             cBar.draw()
 
             pygame.display.flip()
@@ -43,3 +48,10 @@ class Render:
             if event.type == pygame.QUIT:
                 return True
         return False
+
+    def validate(self, tentative: list[str]) -> None:
+        bien, mal = self.secret.comparer(tentative)
+        if self.secret.est_trouve(tentative):
+            self.message = "Bravo!"
+        else:
+            self.message = f"Bien placés : {bien}; mal placés : {mal}"
