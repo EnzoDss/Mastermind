@@ -1,10 +1,11 @@
 import random
 from collections import Counter
+from utils.colors import COLORS
 
 class SecretCode:
-    def __init__(self, couleurs: dict[str, str], nb_pions: int = 4, ):
+    def __init__(self, nb_pions: int = 4, ):
         self.nb_pions = nb_pions
-        self.couleurs = couleurs
+        self.couleurs: tuple[str, str, str, str, str, str] = (COLORS["Rouge"], COLORS["Vert"], COLORS["Bleu"], COLORS["Jaune"], COLORS["Magenta"], COLORS["Orange"])
         self.code : list[str] = []
         self.generer_code()
 

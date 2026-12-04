@@ -47,7 +47,11 @@ class Render:
                 if button.is_clicked(event.pos):
                     button.press()
                     cBar.color_picker.close()
-                    self.validate(list(cBar.colors[:4]))                
+                    self.validate(list(cBar.colors[:4]))    
+                    pygame.draw.rect(self.display, "white", (40,40,40,40))   
+                    print(self.message)    
+                    print(cBar.colors[:4])
+                    print(self.secret.code)
             
 
     def validate(self, tentative: list[str]) -> None:
