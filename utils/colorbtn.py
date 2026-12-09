@@ -19,7 +19,7 @@ class ColorBtn:
         if self.color_picker.visible:
             self.color_picker.close()
         else:
-            self.color_picker.open(self.pos[0] - self.color_picker.borders[2] / 2, self.pos[1] - self.deltaY)
+            self.color_picker.open(self.pos[0] - self.color_picker.borders[2] / 2, self.pos[1] - self.deltaY, self)
 
 
     def draw(self, display):
