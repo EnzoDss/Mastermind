@@ -19,7 +19,13 @@ class ChoiceBar():
         self.color_btns = [create_btn(i) for i in range(4)]
     
 
-    def draw(self, display):
+    def draw(self, display: pygame.Surface) -> None:
+        '''
+            Draws every element of the choice bar
+
+            Args:
+                display: Surface to draw into
+        '''
         pygame.init()
 
 
