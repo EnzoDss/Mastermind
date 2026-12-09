@@ -32,4 +32,4 @@ class ColorBtn:
                 self.open_color_picker()
 
         if not pygame.mouse.get_pressed()[0]:
-            self._clicked = False
+            self.clicked = False
