@@ -11,7 +11,8 @@ class ColorPicker:
     display: pygame.Surface
     selection_btns: list[SelectionBtn]
     borders: tuple[int, int, int, int] = (400, 600, 250, 200)
-    visible = False
+    visible: bool = False
+    clicked: bool = True
 
     def __init__(self):
         create_btns = lambda i, col: SelectionBtn(col, self.borders[0] + (i % 3 + 1) * self.borders[2] / (len(COLORS) / 2 + 1), self.borders[1] + (1 + i // 3) * self.borders[3] / 3, 25)
@@ -35,6 +36,7 @@ class ColorPicker:
             btn.target = target
 
         self.visible = True
+        self.clicked = True
 
     def close(self) -> None:
         '''
@@ -42,6 +44,24 @@ class ColorPicker:
         '''
 
         self.visible = False
+
+
+    def update(self) -> None:
+        '''
+            If active updates child elements and handle clicked events
+        '''
+
+        if self.visible:
+            for btn in self.selection_btns:
+                btn.update()
+
+            if pygame.mouse.get_pressed()[0] and not self.clicked:
+                if not pygame.Rect(*self.borders).collidepoint(pygame.mouse.get_pos()):
+                    self.close()
+
+            if not pygame.mouse.get_pressed()[0]:
+                self.clicked = False
+
 
     def draw(self, display) -> None:
         '''

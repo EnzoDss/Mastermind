@@ -5,12 +5,18 @@ import pygame
 from utils.choiceBar import ChoiceBar
 from utils.button import Button
 from utils.secretcode import SecretCode
+from utils.guesslog import GuessLog
 
 @dataclass
 class Render:
     secret: SecretCode
     running: bool = True
+    win: bool = False
+    lose: bool = False
+    debug: bool = True
     message: str = ""
+    turn: int = 0
+
 
     def main_loop(self) -> None:
         '''
@@ -19,19 +25,29 @@ class Render:
 
         pygame.init()
         pygame.display.set_caption("Mastermind")
-        display = self.display = pygame.display.set_mode((1280, 720))
+        self.display = pygame.display.set_mode((1280, 720))
         clock = pygame.time.Clock()
-        cBar = ChoiceBar()
-        button = Button(display, "Valider", (870,625,150,50))
+        self.choice_bar = ChoiceBar()
+        self.guess_log = GuessLog()
+        button = Button(self.display, "Valider", (870,625,150,50))
 
         while self.running:
-            self.handle_events(cBar, button)
-            display.fill("#2b2b2b")
+            self.handle_events(self.choice_bar, button)
+            self.display.fill("#2b2b2b")
 
 
             # Main game
-            button.draw()
-            cBar.draw(display)
+            if not self.win and not self.lose:
+                self.choice_bar.update()
+                button.draw()
+
+            self.guess_log.draw(self.display)
+            self.choice_bar.draw(self.display)
+
+            if self.message and self.win or self.lose:
+                font = pygame.font.SysFont("Arial", 100)
+                self.display.blit(font.render(self.message, True, "#ffffff"), (640 - font.size(self.message)[0] / 2, 360 - font.size(self.message)[1] / 2))
+
 
             pygame.display.flip()
             clock.tick(60)
@@ -47,16 +63,36 @@ class Render:
                 if button.is_clicked(event.pos):
                     button.press()
                     cBar.color_picker.close()
-                    self.validate(list(cBar.colors[:4]))    
-                    pygame.draw.rect(self.display, "white", (40,40,40,40))   
-                    print(self.message)    
-                    print(cBar.colors[:4])
-                    print(self.secret.code)
+
+                    tentative = [btn.color for btn in cBar.color_btns[:4]]
+                    self.validate(tentative)
+                    
+                    pygame.draw.rect(self.display, "white", (40,40,40,40))
+
+                    if self.debug:
+                        print(self.message)    
+                        print(f"Guess : {tentative}")
+                        print(f"Code : {self.secret.code}")
+            
+            if event.type == pygame.MOUSEWHEEL:
+                if self.guess_log.collides(*pygame.mouse.get_pos()):
+                    self.guess_log.scroll(event.y)
+
             
 
     def validate(self, tentative: list[str]) -> None:
         bien, mal = self.secret.comparer(tentative)
         if self.secret.est_trouve(tentative):
-            self.message = "Bravo!"
+            self.message = "Bravo !"
+            self.win = True
         else:
             self.message = f"Bien placés : {bien}; mal placés : {mal}"
+
+        self.turn += 1
+
+        if self.turn >= 10 and not self.win:
+            self.lose = True
+            self.message = "Perdu !"
+
+        self.guess_log.append(self.choice_bar, bien, mal)
+        

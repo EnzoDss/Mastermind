@@ -5,7 +5,7 @@ from utils.colors import COLORS
 class SecretCode:
     def __init__(self, nb_pions: int = 4, ):
         self.nb_pions = nb_pions
-        self.couleurs: tuple[str, str, str, str, str, str] = (COLORS["Rouge"], COLORS["Vert"], COLORS["Bleu"], COLORS["Jaune"], COLORS["Magenta"], COLORS["Orange"])
+        self.couleurs: tuple[str, str, str, str, str, str] = (COLORS["Rouge"], COLORS["Vert"], COLORS["Bleu"], COLORS["Jaune"], COLORS["Magenta"], COLORS["Cyan"])
         self.code : list[str] = []
         self.generer_code()
 

@@ -9,14 +9,28 @@ from utils.colorbtn import ColorBtn
 
 @dataclass
 class ChoiceBar():
-    colors: tuple[str, str, str, str] = (COLORS["Rouge"], COLORS["Vert"], COLORS["Bleu"], COLORS["Jaune"])
+    base_colors: tuple[str, str, str, str] = (COLORS["Rouge"], COLORS["Vert"], COLORS["Bleu"], COLORS["Jaune"])
     borders: tuple[int, int, int, int] = (400, 600, 450, 100)
     _clicked: bool = False
 
     def __init__(self):
         self.color_picker = ColorPicker()
-        create_btn = lambda i: ColorBtn(self.colors[i], self.borders[0] + (i + 1) * self.borders[2] / (len(self.colors) + 1),  self.borders[1] + self.borders[3] / 2, 35, self.color_picker, self.borders[3] / 2)
-        self.color_btns = [create_btn(i) for i in range(4)]
+        self.color_btns = []
+        
+        for i in range(4):
+            color = self.borders[0] + (i + 1) * self.borders[2] / (len(self.base_colors) + 1)
+            x = self.borders[1] + self.borders[3] / 2
+            self.color_btns.append(ColorBtn(self.base_colors[i], color, x, 35, self.color_picker, self.borders[3] / 2))
+
+
+    def update(self) -> None:
+        '''
+            Update child elements
+        '''
+        for btn in self.color_btns:
+            btn.update()
+
+        self.color_picker.update()
     
 
     def draw(self, display: pygame.Surface) -> None:
