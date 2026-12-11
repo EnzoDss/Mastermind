@@ -26,6 +26,7 @@ class Render:
         pygame.init()
         pygame.display.set_caption("Mastermind")
         self.display = pygame.display.set_mode((1280, 720))
+        
         clock = pygame.time.Clock()
         self.choice_bar = ChoiceBar()
         self.guess_log = GuessLog()
@@ -33,8 +34,9 @@ class Render:
 
         while self.running:
             self.handle_events(self.choice_bar, button)
-            self.display.fill("#2b2b2b")
-
+            # self.display.fill("#2b2b2b")
+            bg = pygame.image.load("Images/Mastermind_bg.jpg")
+            self.display.blit(bg, (0, 0))
 
             # Main game
             if not self.win and not self.lose:

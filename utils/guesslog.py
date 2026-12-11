@@ -6,7 +6,7 @@ from utils.guess import Guess
 class GuessLog:
     def __init__(self):
         self.guesses = []
-        self.borders = (400, 30, 400, 500)
+        self.borders = (400, 30, 420, 500)
         self.scroll_sensitivity = 20
 
     def scroll(self, offset) -> None:
