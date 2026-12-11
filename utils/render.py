@@ -6,6 +6,8 @@ from utils.choiceBar import ChoiceBar
 from utils.button import Button
 from utils.secretcode import SecretCode
 from utils.guesslog import GuessLog
+from utils.uihandler import UIHandler
+from utils.uihandler import UIAnchors
 
 @dataclass
 class Render:
@@ -45,9 +47,7 @@ class Render:
             self.choice_bar.draw(self.display)
 
             if self.message and self.win or self.lose:
-                font = pygame.font.SysFont("Arial", 100)
-                self.display.blit(font.render(self.message, True, "#ffffff"), (640 - font.size(self.message)[0] / 2, 360 - font.size(self.message)[1] / 2))
-
+                UIHandler.write_text(self.display, self.message, UIAnchors().CENTER_RIGHT, "#ffffff", size=100)
 
             pygame.display.flip()
             clock.tick(60)
