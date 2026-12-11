@@ -40,9 +40,7 @@ class UIHandler:
             case anchor.CENTER_LEFT:
                 pos = (pos[0] + offset_x, pos[1] - size[1] / 2 + offset_y)
             case anchor.CENTER_CENTER:
-                print(pos)
                 pos = (pos[0] - size[0] / 2 + offset_x, pos[1] - size[1] / 2 + offset_y)
-                print(pos, size)
             case anchor.CENTER_RIGHT:
                 pos = (pos[0] - size[0] + offset_x, pos[1] - size[1] / 2 + offset_y)
 
