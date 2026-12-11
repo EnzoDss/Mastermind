@@ -40,8 +40,10 @@ class Render:
         clock = pygame.time.Clock()
         self.choice_bar = ChoiceBar()
         self.guess_log = GuessLog()
-        self.validate_btn = Button(self.display, "Valider", (870,625,150,50))
-        self.replay_btn = Button(self.display, "Rejouer", (5, 150, 150, 50))
+        self.validate_btn = Button(self.display, "Valider", (870, 625, 150, 50))
+        # Exemple utilisation pour Bouton
+        # bt = Button(self.display, "Test", UIHandler.snap_at((150, 50), UIAnchors().CENTER_CENTER) + (150, 50))
+        self.replay_btn = Button(self.display, "Rejouer",UIHandler.snap_at() (5, 150, 150, 50))
 
         while self.running:
             self.handle_events(self.choice_bar, self.validate_btn)
