@@ -6,8 +6,6 @@ from utils.choiceBar import ChoiceBar
 from utils.button import Button
 from utils.secretcode import SecretCode
 from utils.guesslog import GuessLog
-from utils.uihandler import UIHandler
-from utils.uihandler import UIAnchors
 from utils.endbox import Endbox
 
 ROOT = Path(__file__).resolve().parent.parent 
