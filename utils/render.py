@@ -9,8 +9,10 @@ from utils.guesslog import GuessLog
 from utils.uihandler import UIHandler
 from utils.uihandler import UIAnchors
 
+
 ROOT = Path(__file__).resolve().parent.parent 
 BG_PATH = ROOT / "Images" / "Mastermind_bg.jpg"
+
 
 
 @dataclass
