@@ -19,7 +19,7 @@ class Render:
     running: bool = True
     win: bool = False
     lose: bool = False
-    debug: bool = True
+    debug: bool = False
     message: str = ""
     turn: int = 0
     show_board: bool = False
