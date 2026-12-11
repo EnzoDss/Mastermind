@@ -1,11 +1,14 @@
 from dataclasses import dataclass
 
 import pygame
-
+from pathlib import Path
 from utils.colors import COLORS
 from utils.colorpicker import ColorPicker
 from utils.colorbtn import ColorBtn
 
+
+ROOT = Path(__file__).resolve().parent.parent 
+BG_PATH = ROOT / "Images" / "colorpicker.jpg"
 
 @dataclass
 class ChoiceBar():
@@ -16,6 +19,9 @@ class ChoiceBar():
     def __init__(self):
         self.color_picker = ColorPicker()
         self.color_btns = []
+
+        bg = pygame.image.load(BG_PATH).convert()
+        self.bg = pygame.transform.smoothscale(bg, (self.borders[2], self.borders[3]))
         
         for i in range(4):
             color = self.borders[0] + (i + 1) * self.borders[2] / (len(self.base_colors) + 1)
@@ -42,8 +48,8 @@ class ChoiceBar():
         '''
         pygame.init()
 
-
-        pygame.draw.rect(display, "#ffffff", self.borders)
+        display.blit(self.bg, (self.borders[:2]))
+        pygame.draw.rect(display, "#ffffff", self.borders, width=3)
         
         for btn in self.color_btns:
             btn.draw(display)        

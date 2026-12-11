@@ -1,10 +1,12 @@
 from dataclasses import dataclass
-
+from pathlib import Path
 import pygame
 from utils.colors import COLORS
 from utils.selectionbtn import SelectionBtn
 from utils.colorbtn import ColorBtn
 
+ROOT = Path(__file__).resolve().parent.parent 
+BG_PATH = ROOT / "Images" / "colorpicker.jpg"
 
 @dataclass
 class ColorPicker:
@@ -17,6 +19,8 @@ class ColorPicker:
     def __init__(self):
         create_btns = lambda i, col: SelectionBtn(col, self.borders[0] + (i % 3 + 1) * self.borders[2] / (len(COLORS) / 2 + 1), self.borders[1] + (1 + i // 3) * self.borders[3] / 3, 25)
         self.selection_btns = [create_btns(i, col) for i, col in enumerate(COLORS.values())]
+        bg = pygame.image.load(BG_PATH).convert()
+        self.bg = pygame.transform.smoothscale(bg, (self.borders[2], self.borders[3]))
 
     def open(self, x: int, y: int, target: ColorBtn) -> None:
         '''
@@ -72,7 +76,8 @@ class ColorPicker:
         '''
 
         if self.visible:
-            pygame.draw.rect(display, "#88888888", self.borders)
+            display.blit(self.bg, self.borders[:2])
+            pygame.draw.rect(display, "#88888888", self.borders, width = 3)
 
             for btn in self.selection_btns:
                 btn.draw(display)
