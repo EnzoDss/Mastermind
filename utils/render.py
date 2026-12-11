@@ -24,6 +24,7 @@ class Render:
     debug: bool = True
     message: str = ""
     turn: int = 0
+    show_board: bool = False
 
 
     def main_loop(self) -> None:
@@ -42,6 +43,7 @@ class Render:
         self.guess_log = GuessLog()
         self.validate_btn = Button(self.display, "Valider", (870, 625, 150, 50))
         self.end_box = Endbox(self.display)
+        self.back_btn = Button(self.display, "Retour", (870, 625, 150, 50))
         # Exemple utilisation pour Bouton
         # bt = Button(self.display, "Test", UIHandler.snap_at((150, 50), UIAnchors().CENTER_CENTER) + (150, 50))
         
@@ -60,8 +62,11 @@ class Render:
             self.choice_bar.draw(self.display)
 
             if game_over:
-                self.display.blit(self.blur(self.display.get_size()[0], self.display.get_size()[1]))
-                self.end_box.draw_end_box(self.display, self.message)
+                if self.show_board:
+                    self.back_btn.draw()
+                else:
+                    self.display.blit(self.blur(self.display.get_size()[0], self.display.get_size()[1]))
+                    self.end_box.draw_end_box(self.display, self.message)
 
             pygame.display.flip()
             clock.tick(60)
@@ -108,13 +113,27 @@ class Render:
                         print(self.message)    
                         print(f"Guess : {tentative}")
                         print(f"Code : {self.secret.code}")
-                elif game_over and self.end_box.replay_btn.is_clicked(event.pos):
-                    self.end_box.replay_btn.press()
-                    self.reset()
+                elif game_over:
+                    if self.show_board:
+                        if self.back_btn.is_clicked(event.pos):
+                            self.back_btn.press()
+                            self.show_board = False
+                    else:
+                        if self.end_box.replay_btn.is_clicked(event.pos):
+                            self.end_box.replay_btn.press()
+                            self.reset()
+                        elif self.end_box.view_btn.is_clicked(event.pos):
+                            self.end_box.view_btn.press()
+                            self.show_board = True
+
             
-            if event.type == pygame.MOUSEWHEEL and not game_over:
+            if event.type == pygame.MOUSEWHEEL and not game_over :
                 if self.guess_log.collides(*pygame.mouse.get_pos()):
                     self.guess_log.scroll(event.y)
+            elif event.type == pygame.MOUSEWHEEL and self.show_board:
+                if self.guess_log.collides(*pygame.mouse.get_pos()):
+                    self.guess_log.scroll(event.y)
+
 
             
 
@@ -140,6 +159,7 @@ class Render:
         self.lose = False
         self.message = ""
         self.turn = 0
+        self.show_board = False
         if self.debug:
             print(f"Nouvau code : {self.secret.code}")
 

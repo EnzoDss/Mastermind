@@ -4,13 +4,14 @@ from utils.button import Button
 
 class Endbox:
     def __init__(self, display: pygame.Surface):
-    
+        
         self.end_box = pygame.Rect(0, 0, 500, 300)
         self.end_box.center = display.get_rect().center
         self.end_font = pygame.font.Font(None, 100)
 
-        self.replay_btn = Button(display, "Rejouer", (self.end_box.centerx - 75, self.end_box.bottom - 80, 150, 50))
-        
+        y = self.end_box.bottom - 80
+        self.replay_btn = Button(display, "Play again", (self.end_box.centerx - 185, y, 150, 50))
+        self.view_btn = Button(display,"Replay", (self.end_box.centerx - 15, y, 200, 50))        
         
 
     def draw_end_box(self, display: pygame.Surface, message):
@@ -28,4 +29,5 @@ class Endbox:
             display.blit(txt, txt_rect)
     
             self.replay_btn.draw()
+            self.view_btn.draw()
     
