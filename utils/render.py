@@ -43,7 +43,7 @@ class Render:
         self.validate_btn = Button(self.display, "Valider", (870, 625, 150, 50))
         # Exemple utilisation pour Bouton
         # bt = Button(self.display, "Test", UIHandler.snap_at((150, 50), UIAnchors().CENTER_CENTER) + (150, 50))
-        self.replay_btn = Button(self.display, "Rejouer",UIHandler.snap_at() (5, 150, 150, 50))
+        self.replay_btn = Button(self.display, "Rejouer",UIHandler.snap_at((150, 50), UIAnchors().CENTER_CENTER, 60, 120) + (150, 50))
 
         while self.running:
             self.handle_events(self.choice_bar, self.validate_btn)
@@ -60,7 +60,7 @@ class Render:
             self.choice_bar.draw(self.display)
 
             if game_over:
-                UIHandler.write_text(self.display, self.message, UIAnchors().TOP_LEFT, "#5f0000", size=100)
+                UIHandler.write_text(self.display, self.message, UIAnchors().CENTER_CENTER, "#5f0000", size=100)
                 self.replay_btn.draw()
 
             pygame.display.flip()
