@@ -32,7 +32,9 @@ class Render:
         clock = pygame.time.Clock()
         self.choice_bar = ChoiceBar()
         self.guess_log = GuessLog()
-        button = Button(self.display, "Valider", (870,625,150,50))
+        button = Button(self.display, "Valider", (870, 625, 150, 50))
+        # Exemple utilisation pour Bouton
+        # bt = Button(self.display, "Test", UIHandler.snap_at((150, 50), UIAnchors().CENTER_CENTER) + (150, 50))
 
         while self.running:
             self.handle_events(self.choice_bar, button)
@@ -49,7 +51,9 @@ class Render:
             self.choice_bar.draw(self.display)
 
             if self.message and self.win or self.lose:
-                UIHandler.write_text(self.display, self.message, UIAnchors().CENTER_CENTER, "#ffffff", size=100)
+                UIHandler.write_text(self.display, self.message, UIAnchors().CENTER_CENTER, "#ff0000", size=100)
+
+            
 
             pygame.display.flip()
             clock.tick(60)

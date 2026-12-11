@@ -15,38 +15,19 @@ class UIAnchors:
         self.BOTTOM_RIGHT = (pygame.display.get_surface().get_size()[0] - 5, pygame.display.get_surface().get_size()[1] - 5)
 
 class UIHandler:
+    @staticmethod
     def write_text(display: pygame.Surface, message: str, pos: tuple[int, int]=(5, 5), color: str="#000000", font: str="Arial", size: int=75, offset_x: int=0, offset_y: int=0):
         f = pygame.font.SysFont(font, size)
-
-
-        anchor = UIAnchors()
-        match pos:
-            case anchor.TOP_LEFT:
-                pos = (pos[0] + offset_x, pos[1] + offset_y)
-            case anchor.TOP_CENTER:
-                pos = (pos[0] - f.size(message)[0] / 2 + offset_x, pos[1] + offset_y)
-            case anchor.TOP_RIGHT:
-                pos = (pos[0] - f.size(message)[0] + offset_x, pos[1] + offset_y)
-
-            case anchor.CENTER_LEFT:
-                pos = (pos[0] + offset_x, pos[1] - f.size(message)[1] / 2 + offset_y)
-            case anchor.CENTER_CENTER:
-                pos = (pos[0] - f.size(message)[0] / 2 + offset_x, pos[1] - f.size(message)[1] / 2 + offset_y)
-            case anchor.CENTER_RIGHT:
-                pos = (pos[0] - f.size(message)[0] + offset_x, pos[1] - f.size(message)[1] / 2 + offset_y)
-
-            case anchor.BOTTOM_LEFT:
-                pos = (pos[0] + offset_x, pos[1] - f.size(message)[1])
-            case anchor.BOTTOM_CENTER:
-                pos = (pos[0] - f.size(message)[0] / 2 + offset_x, pos[1] - f.size(message)[1] + offset_y)
-            case anchor.BOTTOM_RIGHT:
-                pos = (pos[0] - f.size(message)[0] + offset_x, pos[1] - f.size(message)[1] + offset_y)
-
+        pos = UIHandler.change_pos(pos, f.size(message), offset_x, offset_y)
         display.blit(f.render(message, True, color),  pos)
 
-    def write_object(display: pygame.Surface, obj, pos: tuple[int, int]=(5, 5), scale: int=1.0, offset_x: int=0, offset_y: int=0):
-        size = (obj.borders[2], obj.borders[3])
 
+    def snap_at(size: tuple[int, int], pos: tuple[int, int]=(5, 5), offset_x: int=0, offset_y: int=0):
+        pos = UIHandler.change_pos(pos, size, offset_x, offset_y)
+        return pos
+
+
+    def change_pos(pos: tuple[int, int], size: tuple[int, int], offset_x: int, offset_y: int) -> tuple[int, int]:
         anchor = UIAnchors()
         match pos:
             case anchor.TOP_LEFT:
@@ -59,7 +40,9 @@ class UIHandler:
             case anchor.CENTER_LEFT:
                 pos = (pos[0] + offset_x, pos[1] - size[1] / 2 + offset_y)
             case anchor.CENTER_CENTER:
+                print(pos)
                 pos = (pos[0] - size[0] / 2 + offset_x, pos[1] - size[1] / 2 + offset_y)
+                print(pos, size)
             case anchor.CENTER_RIGHT:
                 pos = (pos[0] - size[0] + offset_x, pos[1] - size[1] / 2 + offset_y)
 
@@ -69,6 +52,4 @@ class UIHandler:
                 pos = (pos[0] - size[0] / 2 + offset_x, pos[1] - size[1] + offset_y)
             case anchor.BOTTOM_RIGHT:
                 pos = (pos[0] - size[0] + offset_x, pos[1] - size[1] + offset_y)
-
-        obj.borders = (pos[0], pos[1], size[0], size[1])
-
+        return pos
