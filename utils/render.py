@@ -88,12 +88,13 @@ class Render:
 
 
     def handle_events(self, cBar: ChoiceBar, button:Button) -> None:
+        game_over = self.win or self.lose
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
 
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                game_over = self.win or self.lose
+                
                 if button.is_clicked(event.pos) and not game_over:
                     button.press()
                     cBar.color_picker.close()
@@ -111,7 +112,7 @@ class Render:
                     self.end_box.replay_btn.press()
                     self.reset()
             
-            if event.type == pygame.MOUSEWHEEL:
+            if event.type == pygame.MOUSEWHEEL and not game_over:
                 if self.guess_log.collides(*pygame.mouse.get_pos()):
                     self.guess_log.scroll(event.y)
 
