@@ -30,9 +30,12 @@ class GuessLog:
         return pygame.Rect(*self.borders).collidepoint(x, y)
 
     def draw(self, display: pygame.Surface) -> None:
+        display.set_clip(pygame.Rect(*self.borders))
+
         for guess in self.guesses:
             guess.draw(display)
 
+        display.set_clip(None)
         # Debug collisions
         # pygame.draw.rect(display, "#ff0000", self.borders, width=2)
     
