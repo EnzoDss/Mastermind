@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 import pygame
-
+from pathlib import Path
 from utils.choiceBar import ChoiceBar
 from utils.button import Button
 from utils.secretcode import SecretCode
@@ -22,7 +22,8 @@ class Render:
         '''
             Launches the main loop to run the game
         '''
-
+        ROOT = Path(__file__).resolve().parent.parent 
+        BG_PATH = ROOT / "Images" / "Mastermind_bg.jpg"
         pygame.init()
         pygame.display.set_caption("Mastermind")
         self.display = pygame.display.set_mode((1280, 720))
@@ -35,7 +36,7 @@ class Render:
         while self.running:
             self.handle_events(self.choice_bar, button)
             # self.display.fill("#2b2b2b")
-            bg = pygame.image.load("Images/Mastermind_bg.jpg").convert()
+            bg = pygame.image.load(BG_PATH).convert()
             bg = pygame.transform.smoothscale(bg, (1280, 720))
             self.display.blit(bg, (0, 0))
 
