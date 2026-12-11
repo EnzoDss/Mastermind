@@ -8,7 +8,7 @@ from utils.secretcode import SecretCode
 from utils.guesslog import GuessLog
 from utils.uihandler import UIHandler
 from utils.uihandler import UIAnchors
-
+from utils.endbox import Endbox
 
 ROOT = Path(__file__).resolve().parent.parent 
 BG_PATH = ROOT / "Images" / "Mastermind_bg.jpg"
@@ -41,10 +41,10 @@ class Render:
         self.choice_bar = ChoiceBar()
         self.guess_log = GuessLog()
         self.validate_btn = Button(self.display, "Valider", (870, 625, 150, 50))
+        self.end_box = Endbox(self.display)
         # Exemple utilisation pour Bouton
         # bt = Button(self.display, "Test", UIHandler.snap_at((150, 50), UIAnchors().CENTER_CENTER) + (150, 50))
-        self.replay_btn = Button(self.display, "Rejouer",UIHandler.snap_at((150, 50), UIAnchors().CENTER_CENTER, 60, 120) + (150, 50))
-
+        
         while self.running:
             self.handle_events(self.choice_bar, self.validate_btn)
             
@@ -60,8 +60,7 @@ class Render:
             self.choice_bar.draw(self.display)
 
             if game_over:
-                UIHandler.write_text(self.display, self.message, UIAnchors().CENTER_CENTER, "#5f0000", size=100)
-                self.replay_btn.draw()
+                self.end_box.draw_end_box(self.display, self.message)
 
             pygame.display.flip()
             clock.tick(60)
@@ -88,8 +87,8 @@ class Render:
                         print(self.message)    
                         print(f"Guess : {tentative}")
                         print(f"Code : {self.secret.code}")
-                elif game_over and self.replay_btn.is_clicked(event.pos):
-                    self.replay_btn.press()
+                elif game_over and self.end_box.replay_btn.is_clicked(event.pos):
+                    self.end_box.replay_btn.press()
                     self.reset()
             
             if event.type == pygame.MOUSEWHEEL:
@@ -125,5 +124,7 @@ class Render:
         self.turn = 0
         if self.debug:
             print(f"Nouvau code : {self.secret.code}")
+
+    
 
         
