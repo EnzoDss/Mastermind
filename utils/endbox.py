@@ -11,7 +11,7 @@ class Endbox:
 
         y = self.end_box.bottom - 80
         self.replay_btn = Button(display, "Play again", (self.end_box.centerx - 185, y, 150, 50))
-        self.view_btn = Button(display,"Replay", (self.end_box.centerx - 15, y, 200, 50))        
+        self.view_btn = Button(display,"Rewatch", (self.end_box.centerx - 15, y, 200, 50))        
         
 
     def draw_end_box(self, display: pygame.Surface, message):

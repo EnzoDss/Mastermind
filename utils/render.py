@@ -41,9 +41,9 @@ class Render:
         clock = pygame.time.Clock()
         self.choice_bar = ChoiceBar()
         self.guess_log = GuessLog()
-        self.validate_btn = Button(self.display, "Valider", (870, 625, 150, 50))
+        self.validate_btn = Button(self.display, "Validate", (870, 625, 150, 50))
         self.end_box = Endbox(self.display)
-        self.back_btn = Button(self.display, "Retour", (870, 625, 150, 50))
+        self.back_btn = Button(self.display, "Back", (870, 625, 150, 50))
         # Exemple utilisation pour Bouton
         # bt = Button(self.display, "Test", UIHandler.snap_at((150, 50), UIAnchors().CENTER_CENTER) + (150, 50))
         
