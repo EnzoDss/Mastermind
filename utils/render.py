@@ -135,8 +135,6 @@ class Render:
                     self.guess_log.scroll(event.y)
 
 
-            
-
     def validate(self, tentative: list[str]) -> None:
         bien, mal = self.secret.comparer(tentative)
         if self.secret.est_trouve(tentative):
@@ -162,7 +160,3 @@ class Render:
         self.show_board = False
         if self.debug:
             print(f"Nouvau code : {self.secret.code}")
-
-    
-
-        
