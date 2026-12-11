@@ -37,6 +37,10 @@ class Render:
         bg = pygame.image.load(BG_PATH).convert()
         bg = pygame.transform.smoothscale(bg, (1280, 720))
         
+        dark_overlay = pygame.Surface((1280, 720))
+        dark_overlay.fill("#000000")
+        dark_overlay.set_alpha(155)
+        
         clock = pygame.time.Clock()
         self.choice_bar = ChoiceBar()
         self.guess_log = GuessLog()
@@ -59,7 +63,9 @@ class Render:
             self.guess_log.draw(self.display)
             self.choice_bar.draw(self.display)
 
-            if game_over:
+            if game_over: 
+                self.display.blit(self.blur(self.display.get_size()[0], self.display.get_size()[1]))
+                self.display.blit(dark_overlay)
                 UIHandler.write_text(self.display, self.message, UIAnchors().CENTER_CENTER, "#5f0000", size=100)
                 self.replay_btn.draw()
 
@@ -67,6 +73,25 @@ class Render:
             clock.tick(60)
 
         pygame.quit()
+
+    def blur(self, w, h):
+        blur_overlay = pygame.transform.smoothscale(
+            pygame.transform.smoothscale(
+                self.display,
+                (int(w * 0.1), int(h * 0.1))
+            ),
+            (w, h)
+        )
+        for _ in range(5):
+            blur_overlay = pygame.transform.smoothscale(
+                pygame.transform.smoothscale(
+                    blur_overlay,
+                    (int(w * 0.1), int(h * 0.1))
+                ),
+                (w, h)
+            )
+        return blur_overlay
+
 
     def handle_events(self, cBar: ChoiceBar, button:Button) -> None:
         for event in pygame.event.get():
