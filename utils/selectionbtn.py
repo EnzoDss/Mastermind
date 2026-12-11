@@ -19,6 +19,7 @@ class SelectionBtn:
         self.target = None
 
         self.clicked = False
+        self.clicked_out = False
 
 
 
@@ -55,19 +56,19 @@ class SelectionBtn:
             Clicked events
         '''
         
-        if pygame.mouse.get_pressed()[0] and not self.clicked:
+        if pygame.mouse.get_pressed()[0] and not self.clicked and not self.clicked_out:
             if math.dist(pygame.mouse.get_pos(), self.pos) <= self.r:
                 self.clicked = True
                 self.change_color()
+            else:
+                self.clicked_out = True
 
         if not pygame.mouse.get_pressed()[0]:
             self.clicked = False
+            self.clicked_out = False
 
     def draw(self, display):
-        if self.clicked:
+        if self.clicked and not self.clicked_out:
             pygame.draw.circle(display, self.dark_color, self.pos, self.r)
         else:
             pygame.draw.circle(display, self.color, self.pos, self.r)
-
-        
-        

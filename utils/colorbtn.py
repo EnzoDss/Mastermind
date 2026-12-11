@@ -20,6 +20,7 @@ class ColorBtn:
         self.deltaY = deltaY
 
         self.clicked = False
+        self.clicked_out = False
 
         
 
@@ -57,13 +58,16 @@ class ColorBtn:
             Clicked events
         '''
         
-        if pygame.mouse.get_pressed()[0] and not self.clicked:
+        if pygame.mouse.get_pressed()[0] and not self.clicked and not self.clicked_out:
             if math.dist(pygame.mouse.get_pos(), self.pos) <= self.r:
                 self.clicked = True
                 self.open_color_picker()
+            else:
+                self.clicked_out = True
 
         if not pygame.mouse.get_pressed()[0]:
             self.clicked = False
+            self.clicked_out = False
 
     def draw(self, display: pygame.Surface) -> None:
         '''
@@ -73,7 +77,7 @@ class ColorBtn:
                 display: Surface to draw into
         '''
 
-        if self.clicked:
+        if self.clicked and not self.clicked_out:
             pygame.draw.circle(display, self.dark_color, self.pos, self.r)
         else:
             pygame.draw.circle(display, self.color, self.pos, self.r)
