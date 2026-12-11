@@ -2,17 +2,19 @@ import pygame
 
 class UIAnchors:
     def __init__(self):
+        display = pygame.display.get_surface()
+        width, height = display.get_size() if display is not None else (0, 0)
         self.TOP_LEFT = (5, 5)
-        self.TOP_CENTER = (int(pygame.display.get_surface().get_size()[0] / 2), 5)
-        self.TOP_RIGHT = (int(pygame.display.get_surface().get_size()[0] - 5), 5)
+        self.TOP_CENTER = (int(width / 2), 5)
+        self.TOP_RIGHT = (int(width - 5), 5)
         
-        self.CENTER_LEFT = (5, int(pygame.display.get_surface().get_size()[1] / 2))
-        self.CENTER_CENTER = (int(pygame.display.get_surface().get_size()[0] / 2), int(pygame.display.get_surface().get_size()[1] / 2))
-        self.CENTER_RIGHT = (int(pygame.display.get_surface().get_size()[0] - 5), int(pygame.display.get_surface().get_size()[1] / 2))
+        self.CENTER_LEFT = (5, int(height / 2))
+        self.CENTER_CENTER = (int(width / 2), int(height / 2))
+        self.CENTER_RIGHT = (int(width - 5), int(height / 2))
         
-        self.BOTTOM_LEFT = (5, int(pygame.display.get_surface().get_size()[1] - 5))
-        self.BOTTOM_CENTER = (5, int(pygame.display.get_surface().get_size()[1] / 2))
-        self.BOTTOM_RIGHT = (int(pygame.display.get_surface().get_size()[0] - 5), int(pygame.display.get_surface().get_size()[1] - 5))
+        self.BOTTOM_LEFT = (5, int(height - 5))
+        self.BOTTOM_CENTER = (5, int(height / 2))
+        self.BOTTOM_RIGHT = (int(width - 5), int(height - 5))
 
 class UIHandler:
     @staticmethod
