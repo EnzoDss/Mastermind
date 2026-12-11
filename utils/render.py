@@ -49,7 +49,7 @@ class Render:
             self.choice_bar.draw(self.display)
 
             if self.message and self.win or self.lose:
-                UIHandler.write_text(self.display, self.message, UIAnchors().CENTER_RIGHT, "#ffffff", size=100)
+                UIHandler.write_text(self.display, self.message, UIAnchors().CENTER_CENTER, "#ffffff", size=100)
 
             pygame.display.flip()
             clock.tick(60)
