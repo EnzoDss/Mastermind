@@ -60,12 +60,32 @@ class Render:
             self.choice_bar.draw(self.display)
 
             if game_over:
+                self.display.blit(self.blur(self.display.get_size()[0], self.display.get_size()[1]))
                 self.end_box.draw_end_box(self.display, self.message)
 
             pygame.display.flip()
             clock.tick(60)
 
         pygame.quit()
+
+    def blur(self, w, h):
+        blur_overlay = pygame.transform.smoothscale(
+            pygame.transform.smoothscale(
+                self.display,
+                (int(w * 0.1), int(h * 0.1))
+            ),
+            (w, h)
+        )
+        for _ in range(5):
+            blur_overlay = pygame.transform.smoothscale(
+                pygame.transform.smoothscale(
+                    blur_overlay,
+                    (int(w * 0.1), int(h * 0.1))
+                ),
+                (w, h)
+            )
+        return blur_overlay
+
 
     def handle_events(self, cBar: ChoiceBar, button:Button) -> None:
         for event in pygame.event.get():
@@ -100,16 +120,13 @@ class Render:
     def validate(self, tentative: list[str]) -> None:
         bien, mal = self.secret.comparer(tentative)
         if self.secret.est_trouve(tentative):
-            self.message = "Bravo !"
+            self.message = "You Win!"
             self.win = True
-        else:
-            self.message = f"Bien placés : {bien}; mal placés : {mal}"
-
+        
         self.turn += 1
-
         if self.turn >= 10 and not self.win:
             self.lose = True
-            self.message = "Perdu !"
+            self.message = "You Lose!"
 
         self.guess_log.append(self.choice_bar, bien, mal)
 
