@@ -7,6 +7,10 @@ from utils.button import Button
 from utils.secretcode import SecretCode
 from utils.guesslog import GuessLog
 
+ROOT = Path(__file__).resolve().parent.parent 
+BG_PATH = ROOT / "Images" / "Mastermind_bg.jpg"
+
+
 @dataclass
 class Render:
     secret: SecretCode
@@ -22,40 +26,40 @@ class Render:
         '''
             Launches the main loop to run the game
         '''
-        ROOT = Path(__file__).resolve().parent.parent 
-        BG_PATH = ROOT / "Images" / "Mastermind_bg.jpg"
+        
         pygame.init()
         pygame.display.set_caption("Mastermind")
         self.display = pygame.display.set_mode((1280, 720))
+        bg = pygame.image.load(BG_PATH).convert()
+        bg = pygame.transform.smoothscale(bg, (1280, 720))
         
         clock = pygame.time.Clock()
         self.choice_bar = ChoiceBar()
         self.guess_log = GuessLog()
-        button = Button(self.display, "Valider", (870,625,150,50))
+        self.validate_btn = Button(self.display, "Valider", (870,625,150,50))
+        self.replay_btn = Button(self.display, "Rejouer", (565, 440, 150, 50))
 
         while self.running:
-            self.handle_events(self.choice_bar, button)
-            # self.display.fill("#2b2b2b")
-            bg = pygame.image.load(BG_PATH).convert()
-            bg = pygame.transform.smoothscale(bg, (1280, 720))
+            self.handle_events(self.choice_bar, self.validate_btn)
+            
             self.display.blit(bg, (0, 0))
+            game_over = self.win or self.lose
 
             # Main game
-            if not self.win and not self.lose:
+            if not game_over:
                 self.choice_bar.update()
-                button.draw()
+                self.validate_btn.draw()
 
             self.guess_log.draw(self.display)
             self.choice_bar.draw(self.display)
 
-            if self.message and self.win or self.lose:
+            if game_over:
                 font = pygame.font.SysFont("Arial", 100)
                 self.display.blit(font.render(self.message, True, "#ffffff"), (640 - font.size(self.message)[0] / 2, 360 - font.size(self.message)[1] / 2))
-
+                self.replay_btn.draw()
 
             pygame.display.flip()
             clock.tick(60)
-
 
         pygame.quit()
 
@@ -63,8 +67,10 @@ class Render:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if button.is_clicked(event.pos) and not (self.win or self.lose):
+                game_over = self.win or self.lose
+                if button.is_clicked(event.pos) and not game_over:
                     button.press()
                     cBar.color_picker.close()
 
@@ -77,6 +83,9 @@ class Render:
                         print(self.message)    
                         print(f"Guess : {tentative}")
                         print(f"Code : {self.secret.code}")
+                elif game_over and self.replay_btn.is_clicked(event.pos):
+                    self.replay_btn.press()
+                    self.reset()
             
             if event.type == pygame.MOUSEWHEEL:
                 if self.guess_log.collides(*pygame.mouse.get_pos()):
@@ -99,4 +108,17 @@ class Render:
             self.message = "Perdu !"
 
         self.guess_log.append(self.choice_bar, bien, mal)
+
+    def reset(self):
+        """start new game"""
+        self.secret = SecretCode(self.secret.nb_pions)
+        self.choice_bar = ChoiceBar()
+        self.guess_log = GuessLog()
+        self.win = False
+        self.lose = False
+        self.message = ""
+        self.turn = 0
+        if self.debug:
+            print(f"Nouvau code : {self.secret.code}")
+
         
