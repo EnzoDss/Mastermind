@@ -37,7 +37,8 @@ class Render:
         while self.running:
             self.handle_events(self.choice_bar, button)
             # self.display.fill("#2b2b2b")
-            bg = pygame.image.load("Images/Mastermind_bg.jpg")
+            bg = pygame.image.load("Images/Mastermind_bg.jpg").convert()
+            bg = pygame.transform.smoothscale(bg, (1280, 720))
             self.display.blit(bg, (0, 0))
 
             # Main game
@@ -62,7 +63,7 @@ class Render:
             if event.type == pygame.QUIT:
                 self.running = False
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if button.is_clicked(event.pos):
+                if button.is_clicked(event.pos) and not (self.win or self.lose):
                     button.press()
                     cBar.color_picker.close()
 
